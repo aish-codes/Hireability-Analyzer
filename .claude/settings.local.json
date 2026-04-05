@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ':*)",
+      "Bash(env)",
+      "Bash(pip3 show:*)",
+      "Bash(python3 -m pip show kaggle)",
+      "Bash(pip3 install:*)",
+      "Bash(chmod 600 ~/.kaggle/kaggle.json)",
+      "Bash(kaggle competitions:*)",
+      "Bash(KAGGLE_USERNAME=aishwaryasharma1992 KAGGLE_KEY=KGAT_567d81b605755a430afe78102dd95dd5 kaggle competitions list)",
+      "Read(//private/tmp/**)",
+      "Bash(python3 -c \"import playwright; print\\('playwright installed'\\)\")",
+      "Bash(python3 -c \"import selenium; print\\('selenium installed'\\)\")"
+    ],
+    "additionalDirectories": [
+      "/Users/aish/.kaggle"
+    ]
+  }
+}
