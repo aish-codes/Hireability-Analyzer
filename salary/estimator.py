@@ -3,12 +3,6 @@ Salary Estimator Module
 Estimates salary based on hireability score and regional data
 """
 
-import os
-import sys
-
-# Add parent directory to path for imports
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from dataclasses import dataclass
 from typing import Optional
 
