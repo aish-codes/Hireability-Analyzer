@@ -18,8 +18,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY . .
+# Copy application code (packages + app)
+COPY analyzers/ ./analyzers/
+COPY scoring/ ./scoring/
+COPY salary/ ./salary/
+COPY risk_assessment/ ./risk_assessment/
+COPY app.py .
 
 # Create non-root user for HF Spaces
 RUN useradd -m -u 1000 user
