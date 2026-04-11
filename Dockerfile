@@ -3,13 +3,12 @@ FROM python:3.11-slim
 # Set working directory
 WORKDIR /app
 
-# Install system dependencies (including Playwright browser deps)
+# Install system dependencies (including Playwright Chromium deps)
 RUN apt-get update && apt-get install -y \
     git \
     ffmpeg \
     libsm6 \
     libxext6 \
-    # Playwright Chromium dependencies
     libnss3 \
     libnspr4 \
     libatk1.0-0 \
@@ -30,6 +29,9 @@ RUN apt-get update && apt-get install -y \
     libwayland-client0 \
     && rm -rf /var/lib/apt/lists/*
 
+# Create non-root user early so Playwright installs browsers for this user
+RUN useradd -m -u 1000 user
+
 # Copy requirements first for caching
 COPY requirements.txt .
 
@@ -37,22 +39,29 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright browsers (Chromium only to keep image small)
+# Switch to non-root user BEFORE installing browsers
+# so the browser cache is owned by this user
+USER user
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH
+
+# Install Playwright Chromium for the non-root user
 RUN playwright install chromium
 
-# Copy application code (packages + app)
+# Switch back to root to copy files, then back to user
+USER root
+
+# Copy application code
 COPY analyzers/ ./analyzers/
 COPY scoring/ ./scoring/
 COPY salary/ ./salary/
 COPY risk_assessment/ ./risk_assessment/
 COPY app.py .
 
-# Create non-root user for HF Spaces
-RUN useradd -m -u 1000 user
-USER user
-ENV HOME=/home/user \
-    PATH=/home/user/.local/bin:$PATH
+# Make sure the non-root user can read everything
+RUN chown -R user:user /app
 
+USER user
 WORKDIR /app
 
 # Expose Gradio port
