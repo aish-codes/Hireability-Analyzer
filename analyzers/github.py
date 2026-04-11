@@ -192,7 +192,7 @@ class GitHubAnalyzer:
         return [
             {
                 "name": r.get("name"),
-                "description": r.get("description", "")[:100],
+                "description": (r.get("description") or "")[:100],
                 "stars": r.get("stargazers_count", 0),
                 "forks": r.get("forks_count", 0),
                 "language": r.get("language"),
