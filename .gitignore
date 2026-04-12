@@ -4,3 +4,5 @@ __pycache__/
 kaggle/
 .DS_Store
 playground.ipynb
+hf_ra.mov
+leaderboard.json

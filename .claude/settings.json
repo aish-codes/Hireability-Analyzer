@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ':*)",
+      "Bash(python3 -c \"from leaderboard import submit_score, format_leaderboard_md, get_leaderboard; print\\('Leaderboard module OK'\\); print\\(format_leaderboard_md\\(\\)\\); ok, msg = submit_score\\('TestUser', 75.5, 'Strong Hire', 'Software Engineer'\\); print\\(f'Submit: {ok}, {msg}'\\); print\\(format_leaderboard_md\\(\\)\\); ok2, msg2 = submit_score\\('TestUser', 60.0, 'Hire', 'Software Engineer'\\); print\\(f'Lower score: {ok2}, {msg2}'\\)\")",
+      "Bash(python3 -c \"from salary import get_available_roles; print\\(get_available_roles\\(\\)\\)\")"
+    ]
+  }
+}

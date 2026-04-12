@@ -57,6 +57,7 @@ COPY scoring/ ./scoring/
 COPY salary/ ./salary/
 COPY risk_assessment/ ./risk_assessment/
 COPY app.py .
+COPY leaderboard.py .
 
 # Make sure the non-root user can read everything
 RUN chown -R user:user /app

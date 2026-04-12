@@ -38,6 +38,7 @@ from salary import (
     REGION_NAMES,
 )
 from risk_assessment import assess_risk, RiskResult
+from leaderboard import submit_score, format_leaderboard_md
 
 
 # ============================================================================
@@ -565,7 +566,12 @@ def analyze_and_store(
 # GRADIO INTERFACE
 # ============================================================================
 
-ROLE_OPTIONS = ["Software Engineer", "ML Engineer", "Data Scientist", "AI Engineer"]
+ROLE_OPTIONS = [
+    "Software Engineer", "ML Engineer", "Data Scientist", "AI Engineer",
+    "Product Manager", "Data Analyst", "DevOps Engineer",
+    "Frontend Developer", "Backend Developer", "Full Stack Developer",
+    "UX Designer", "Cybersecurity Analyst", "Cloud Architect", "QA Engineer",
+]
 REGION_OPTIONS = list(REGION_NAMES.values())
 
 CUSTOM_CSS = """
@@ -843,6 +849,19 @@ with gr.Blocks(title="Hireability Analyzer") as demo:
         with gr.TabItem("Detailed Scores"):
             details_output = gr.Markdown()
 
+        with gr.TabItem("Leaderboard"):
+            gr.Markdown("#### Top 20 Hireability Scores\nRun an analysis, then submit your score to compete!")
+            leaderboard_output = gr.Markdown(value=format_leaderboard_md())
+            with gr.Row():
+                lb_name_input = gr.Textbox(
+                    label="Display Name",
+                    placeholder="Enter your name to submit",
+                    scale=2,
+                    elem_classes=["compact-input"],
+                )
+                lb_submit_btn = gr.Button("Submit My Score", variant="primary", scale=1)
+            lb_status_output = gr.Markdown()
+
     # ---- Footer ----
     gr.Markdown(
         "<center style='color:#64748b;font-size:0.82em;padding:12px 0'>"
@@ -905,6 +924,22 @@ with gr.Blocks(title="Hireability Analyzer") as demo:
         fn=user_message,
         inputs=[chat_input, chatbot],
         outputs=[chat_input, chatbot],
+    )
+
+    # ---- Leaderboard wiring ----
+    def submit_to_leaderboard(name):
+        ctx = _last_analysis
+        if not ctx.get("hireability"):
+            return "*Run an analysis first before submitting.*", format_leaderboard_md()
+        h = ctx["hireability"]
+        role = ctx.get("role", "Software Engineer")
+        success, msg = submit_score(name, h.total_score, h.tier, role)
+        return f"**{msg}**", format_leaderboard_md()
+
+    lb_submit_btn.click(
+        fn=submit_to_leaderboard,
+        inputs=[lb_name_input],
+        outputs=[lb_status_output, leaderboard_output],
     )
 
     # JS to toggle the chatbot panel open/closed
